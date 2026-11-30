@@ -1,0 +1,116 @@
+---
+import CallButton from "./CallButton.astro";
+import { courses, branches, phone } from "../data/svitlofor";
+---
+<section id="top" class="hero" data-rec="R-001,R-008,S-GR003" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__main">
+      <h1 id="hero-title" data-rec="SEO-R005">Автошкола «Світлофор» — курси водіння у Львові та Винниках</h1>
+      <p class="hero__lead">Категорії A, B, BC, D, перепідготовка з B на C і допідготовка. Один номер для запису в усі філії.</p>
+      <div class="hero__cta">
+        <CallButton label={`Подзвонити ${phone.display}`} size="lg" class="hero__call" />
+        <a class="tlink" href="#kursy">Обрати курс</a>
+      </div>
+      <ul class="hero__facts">
+        <li><b>4 філії</b><span>Львів і Винники</span></li>
+        <li><b>Вечірні групи</b><span class="num">Пн, Ср, Пт 18:00–21:00</span></li>
+        <li><b>Оплата частинами</b><span>50% при записі</span></li>
+      </ul>
+    </div>
+
+    <nav class="hero__cats" aria-label="Курси за категоріями">
+      <ul>
+        {courses.map((c, i) => (
+          <li style={`--i:${i}`}>
+            <a href={`#${c.id}`} aria-label={`${c.title}: ціна і терміни`}>
+              <span class="hero__mark" aria-hidden="true">
+                {c.markPrefix ? <>{c.markPrefix}<svg class="hero__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16m-6-6 6 6-6 6" /></svg>{c.mark}</> : c.mark}
+              </span>
+              <span class="hero__cat-name" aria-hidden="true">{c.mark === "+" ? "Допідготовка" : c.markPrefix ? "Перепідготовка" : c.title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="hero__places">
+      <p id="hero-places">Філії:</p>
+      <ul aria-labelledby="hero-places">
+        {branches.map((b) => <li><a href={`#${b.id}`}>{b.district}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { background: var(--color-signal); color: var(--color-text); padding-block: var(--s-4) var(--s-5); }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+  .hero h1 { font-size: clamp(2.125rem, 1.2rem + 3.6vw, 4.5rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1; text-wrap: balance; }
+  .hero__lead { margin-top: var(--s-3); max-width: 34rem; font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem); }
+  .hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-3); margin-top: var(--s-4); }
+  .hero__facts { display: grid; gap: var(--s-1); margin: var(--s-4) 0 0; padding: 0; list-style: none; }
+  .hero__facts li { display: flex; flex-wrap: wrap; gap: 0 0.625rem; align-items: baseline; padding-top: var(--s-1); border-top: var(--rule) solid var(--color-text); }
+  .hero__facts b { font-weight: 800; font-size: 1.125rem; letter-spacing: var(--tracking-head); }
+  .hero__facts span { color: var(--color-text-muted); font-size: var(--fs-small); }
+
+  /* Category stack: plates like road-sign numbers, each one a link to its course row. */
+  .hero__cats ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-1); margin: 0; padding: 0; list-style: none; }
+  .hero__cats a {
+    display: grid; place-items: center; aspect-ratio: 1; min-height: var(--tap);
+    border: 3px solid var(--color-text); border-radius: var(--radius);
+    color: var(--color-text); text-decoration: none; background: var(--color-signal);
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+  .hero__cats a:hover { background: var(--color-text); color: var(--color-inverse-signal); }
+  .hero__mark { display: inline-flex; align-items: center; font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: 1.5rem; line-height: 1; white-space: nowrap; }
+  .hero__arrow { width: 0.6em; height: 0.6em; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: square; margin-inline: 0.04em; }
+  .hero__cat-name { display: none; }
+
+  .hero__places { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-2); }
+  .hero__places p { font-weight: 600; }
+  .hero__places ul { display: flex; flex-wrap: wrap; gap: var(--s-1); margin: 0; padding: 0; list-style: none; }
+  .hero__places a {
+    display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 1rem;
+    border: var(--rule) solid var(--color-text); border-radius: var(--radius);
+    font-weight: 600; text-decoration: none; color: var(--color-text);
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+  .hero__places a:hover { background: var(--color-text); color: var(--color-inverse-signal); }
+
+  /* Effect 1 «Сигнали вмикаються»: plates light up one by one; text and the call button are there at once. */
+  @keyframes signal-on { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .hero__cats li { animation: signal-on 420ms var(--ease-out) both; animation-delay: calc(var(--i) * 50ms + 80ms); }
+
+  @media (max-width: 767px) {
+    .hero__cta :global(.hero__call) { width: 100%; }
+  }
+  @media (max-width: 479px) {
+    .hero__cats ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .hero__cats a { aspect-ratio: auto; min-height: 56px; }
+    .hero__mark { font-size: 1.875rem; }
+  }
+  @media (min-width: 560px) and (max-width: 1024px) {
+    .hero__mark { font-size: 2.25rem; }
+  }
+  @media (min-width: 768px) {
+    .hero__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
+    .hero__facts li { display: grid; gap: 0.125rem; }
+  }
+  @media (min-width: 1025px) {
+    .hero { padding-block: var(--s-5) var(--s-4); }
+    .hero__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-4); align-items: start; }
+    .hero__main { grid-column: 1 / span 7; }
+    .hero__cats { grid-column: 8 / span 5; align-self: stretch; }
+    .hero__places { grid-column: 1 / -1; padding-top: var(--s-3); border-top: var(--stop-line) solid var(--color-text); }
+    .hero__cats ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); height: 100%; }
+    .hero__cats li { display: grid; }
+    .hero__cats a { aspect-ratio: auto; min-height: 9.5rem; padding: var(--s-2); grid-template-rows: 1fr auto; place-items: center start; }
+    .hero__mark { font-size: clamp(5rem, 2rem + 4.5vw, 8rem); }
+    .hero__mark:has(.hero__arrow) { font-size: clamp(3.5rem, 1.4rem + 3.2vw, 5.75rem); }
+    .hero__cat-name { display: block; font-size: var(--fs-small); font-weight: 600; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__cats li { animation: none; }
+    .hero__cats a, .hero__places a { transition: none; }
+  }
+</style>

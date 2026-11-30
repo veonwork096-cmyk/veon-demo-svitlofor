@@ -1,0 +1,38 @@
+/* Shared page rules for «Світлофор». Colours and fonts only through tokens.css. */
+html { font-synthesis: none; scrollbar-color: var(--color-text) var(--color-surface); }
+::selection { background: var(--color-signal); color: var(--color-text); }
+:disabled, [aria-disabled="true"] { cursor: not-allowed; }
+body { font-size: var(--fs-body); line-height: var(--lh-body); padding-bottom: var(--callbar-h); }
+.container { width: min(100% - 2 * var(--space), var(--container)); }
+/* Mixed-case heads are Geologica: Tektur draws Cyrillic «д» as Latin «g». Tektur is kept for capital category letters, digits and the phone number. */
+h1, h2, h3 { font-family: var(--font-body); font-weight: 800; line-height: var(--lh-display); letter-spacing: var(--tracking-head); margin: 0; overflow-wrap: break-word; min-width: 0; }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+p { margin: 0; }
+.num { font-variant-numeric: tabular-nums; }
+b, strong { font-weight: 600; }
+.section { padding-block: var(--section-y); }
+.section__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-5); max-width: 46rem; }
+.section__lead { color: var(--color-text-muted); }
+.skip-link { z-index: 100; font-weight: 600; }
+
+/* Secondary actions: quiet text links with a thick underline. */
+.tlink {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: var(--tap);
+  font-weight: 600; color: var(--color-text);
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px;
+  transition: text-underline-offset var(--dur-fast) var(--ease-out);
+}
+.tlink:hover { text-underline-offset: 8px; }
+
+/* FutureLink in this design: dashed underline, quiet colour, the note on hover and focus. */
+.future-link {
+  min-height: var(--tap); font-weight: 600; color: var(--color-text-muted);
+  text-decoration: underline dashed; text-decoration-thickness: 1px; text-underline-offset: 5px;
+}
+.future-link:hover { color: var(--color-text); }
+.future-link__note[aria-hidden="true"] { font-family: var(--font-body); font-weight: 600; font-size: 0.8125rem; text-decoration: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tlink { transition: none; }
+}

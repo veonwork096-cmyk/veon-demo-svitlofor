@@ -1,0 +1,56 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Courses from "../components/Courses.astro";
+import Route from "../components/Route.astro";
+import Schedule from "../components/Schedule.astro";
+import Branches from "../components/Branches.astro";
+import Proof from "../components/Proof.astro";
+import Documents from "../components/Documents.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import { branches, email, socials } from "../data/svitlofor";
+
+// SEO from design/concept.md «SEO главной».
+const title = "Автошкола «Світлофор» у Львові та Винниках — категорії A, B, C, D";
+const description = "4 філії: Любінська, Сихів, Центр, Винники. Категорії A, B, BC, D, перепідготовка B→C. Вечірні групи, оплата частинами. Тел. 073 073-90-09";
+
+// JSON-LD: DrivingSchool with 4 locations. No AggregateRating and no Offer until the client confirms (R-002).
+const tel = "+380730739009";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "DrivingSchool",
+  name: "Автошкола «Світлофор»",
+  telephone: tel,
+  email,
+  areaServed: ["Львів", "Винники"],
+  sameAs: [socials.facebook, socials.instagram],
+  location: branches.map((b) => ({
+    "@type": "DrivingSchool",
+    name: `Автошкола «Світлофор» — ${b.district}`,
+    telephone: tel,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: b.street,
+      addressLocality: b.district === "Винники" ? "Винники" : "Львів",
+      addressCountry: "UA",
+    },
+  })),
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" data-rec="SEO-R008" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero />
+  <Courses />
+  <Route />
+  <Schedule />
+  <Branches />
+  <Proof />
+  <Documents />
+  <Contact />
+  <Footer slot="footer" />
+  <CallBar slot="footer" />
+</Base>

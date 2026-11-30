@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import CallButton from "../components/CallButton.astro";
+import { phone } from "../data/svitlofor";
+---
+<Base lang="uk" title="Сторінку не знайдено — Автошкола «Світлофор»" description="Такої сторінки немає. Поверніться на головну або зателефонуйте 073 073-90-09.">
+  <Header slot="header" home={false} />
+  <section class="nf" aria-labelledby="nf-title">
+    <div class="container nf__in">
+      <p class="nf__code" aria-hidden="true">404</p>
+      <h1 id="nf-title">Такої сторінки немає</h1>
+      <p>Курси, ціни, філії та контакти — на головній.</p>
+      <div class="nf__act">
+        <a class="nf__home" href="/">На головну</a>
+        <CallButton label={`Подзвонити ${phone.display}`} size="lg" />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { background: var(--color-signal); padding-block: var(--section-y); min-height: 70svh; }
+  .nf__in { display: grid; gap: var(--s-3); justify-items: start; }
+  .nf__code { font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: var(--fs-cat); line-height: 0.8; }
+  .nf h1 { font-size: var(--fs-h2); text-wrap: balance; }
+  .nf__act { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
+  .nf__home { display: inline-flex; align-items: center; min-height: var(--btn-h); padding: 0 1.25rem; border: var(--rule) solid var(--color-text); border-radius: var(--radius); font-weight: 600; text-decoration: none; color: var(--color-text); }
+  .nf__home:hover { background: var(--color-bg); }
+</style>

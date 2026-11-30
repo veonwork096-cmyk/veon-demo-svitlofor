@@ -1,0 +1,57 @@
+---
+// W-F023: вечірня форма навчання — Пн, Ср, Пт 18:00–21:00, Сб 10:00–13:00. Ранкові групи без годин (W-F008) не показуємо.
+const week = [
+  { short: "Пн", full: "Понеділок", from: "18:00", to: "21:00" },
+  { short: "Вт", full: "Вівторок" },
+  { short: "Ср", full: "Середа", from: "18:00", to: "21:00" },
+  { short: "Чт", full: "Четвер" },
+  { short: "Пт", full: "П'ятниця", from: "18:00", to: "21:00" },
+  { short: "Сб", full: "Субота", from: "10:00", to: "13:00" },
+  { short: "Нд", full: "Неділя" },
+];
+---
+<section id="rozklad" class="week section" aria-labelledby="week-title">
+  <div class="container week__grid">
+    <div class="week__head">
+      <h2 id="week-title">Коли заняття</h2>
+      <p class="section__lead">Вечірні групи: понеділок, середа і п'ятниця з 18:00 до 21:00, субота з 10:00 до 13:00.</p>
+    </div>
+    <ol class="week__days">
+      {week.map((d) => (
+        <li class:list={["week__day", { "is-on": d.from }]}>
+          <span class="week__name" aria-hidden="true">{d.short}</span>
+          <span class="visually-hidden">{d.full}{d.from ? `: ${d.from}–${d.to}` : ": занять немає"}</span>
+          {d.from && <span class="week__time num" aria-hidden="true"><b>{d.from}</b><span>{d.to}</span></span>}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .week__grid { display: grid; gap: var(--s-4); }
+  .week__head { display: grid; gap: var(--s-2); max-width: 30rem; }
+  .week__days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .week__day {
+    display: grid; grid-template-rows: auto 1fr; gap: var(--s-1); min-height: 9rem; padding: 0.625rem 0.25rem;
+    background: var(--color-surface); border-top: var(--stop-line) solid var(--color-text); text-align: center;
+  }
+  .week__day.is-on { background: var(--color-signal); }
+  .week__name { font-weight: 600; }
+  .week__time { display: grid; align-content: start; gap: 0.125rem; font-family: var(--font-display); font-stretch: 75%; line-height: 1; }
+  .week__time b { font-weight: 800; font-size: clamp(0.9375rem, 0.6rem + 1.6vw, 2.25rem); }
+  .week__time span { font-weight: 600; font-size: clamp(0.8125rem, 0.55rem + 1.2vw, 1.625rem); }
+  .week__time span::before { content: "до "; font-family: var(--font-body); font-weight: 400; font-size: 0.75em; }
+
+  @media (max-width: 479px) {
+    .week__time span::before { content: none; }
+  }
+  @media (min-width: 1025px) {
+    .week__grid { gap: var(--s-5); }
+    .week__head { max-width: 40rem; }
+    .week__days { gap: 8px; }
+    .week__day { min-height: 20rem; padding: var(--s-3) var(--s-2); text-align: left; }
+    .week__time b { font-size: 3rem; }
+    .week__time span { font-size: 2rem; }
+  }
+</style>

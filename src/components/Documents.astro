@@ -1,0 +1,66 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { futureNote } from "../data/svitlofor";
+// W-F011 + the client's homepage list: passport, tax number, photos, medical certificate.
+const docs = [
+  { id: "doc-passport", name: "Паспорт", note: "копія" },
+  { id: "doc-ipn", name: "ІПН", note: "копія" },
+  { id: "doc-photo", name: "3 фото 3×4", note: "" },
+  { id: "doc-med", name: "Медична довідка", note: "форма 083" },
+];
+---
+<section id="dokumenty" class="docs section" aria-labelledby="docs-title">
+  <div class="container docs__grid">
+    <div class="docs__head">
+      <h2 id="docs-title">Що взяти на запис</h2>
+      <p class="section__lead">Позначайте, що вже готово: відмітки бачите тільки ви, вони ніде не зберігаються.</p>
+      <FutureLink note={futureNote}>Де пройти медкомісію</FutureLink>
+    </div>
+    <ul class="docs__list">
+      {docs.map((d) => (
+        <li>
+          <input type="checkbox" id={d.id} />
+          <label for={d.id}><b>{d.name}</b>{d.note && <span>{d.note}</span>}</label>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .docs { background: var(--color-surface); }
+  .docs__grid { display: grid; gap: var(--s-4); }
+  .docs__head { display: grid; gap: var(--s-2); justify-items: start; max-width: 28rem; }
+  .docs__list { margin: 0; padding: 0; list-style: none; border-bottom: var(--stop-line) solid var(--color-text); }
+  .docs__list li { position: relative; border-top: var(--stop-line) solid var(--color-text); }
+  .docs__list input { position: absolute; left: 0; top: 50%; width: 2rem; height: 2rem; margin: -1rem 0 0; opacity: 0; cursor: pointer; }
+  .docs__list label {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-2); min-height: 4.5rem; padding: var(--s-2) 0 var(--s-2) 3.25rem;
+    cursor: pointer; position: relative;
+  }
+  .docs__list label::before {
+    content: ""; position: absolute; left: 0; top: 50%; width: 2rem; height: 2rem; margin-top: -1rem;
+    border: 3px solid var(--color-text); border-radius: var(--radius); background: var(--color-bg);
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .docs__list label::after {
+    content: ""; position: absolute; left: 0.6875rem; top: 50%; width: 0.625rem; height: 1.125rem; margin-top: -0.75rem;
+    border: solid var(--color-text); border-width: 0 4px 4px 0; transform: rotate(45deg) scale(0); opacity: 0;
+    transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+  }
+  .docs__list input:checked + label::before { background: var(--color-signal); }
+  .docs__list input:checked + label::after { transform: rotate(45deg) scale(1); opacity: 1; }
+  .docs__list input:focus-visible + label::before { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  .docs__list label:hover::before { background: var(--color-signal); }
+  .docs__list b { font-weight: 800; letter-spacing: var(--tracking-head); font-size: clamp(1.375rem, 1.15rem + 1vw, 2rem); line-height: 1.15; }
+  .docs__list span { color: var(--color-text-muted); }
+
+  @media (min-width: 1025px) {
+    .docs__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .docs__head { grid-column: 1 / span 5; }
+    .docs__list { grid-column: 6 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .docs__list label::before, .docs__list label::after { transition: none; }
+  }
+</style>

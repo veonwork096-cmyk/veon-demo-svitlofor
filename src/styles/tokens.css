@@ -1,0 +1,85 @@
+/* Hallmark · shape: book-page (hero → courses → route → schedule → branches → proof → documents → call) · genre: modern-minimal · theme: custom · job: book · idea: "Сторінка як світлофор: жовтий — прочитай, зелений — дзвони, категорія — найбільша" · vibe: "сигнальний, чесний, крупний, районний"
+ * paper: light (#FFFFFF + поля #FDDC3F) · surface: absolute · accent: chromatic-green #0B6B33 (только действие «подзвонити») · display: Tektur (condensed technical) · body: Geologica · hero: жёлтое поле, H1 слева, стопка букв категорий-ссылок справа, чипы районов · nav: белая sticky, 5 якорей + номер + «Подзвонити» · footer: светло-серый, небольшой логотип, 4 адреса, контакты, будущие страницы · imagery: client photos · signature: категорійний покажчик — огромные буквы A · B · BC · D и единственный зелёный — кнопка «Подзвонити»
+ * axes: light/condensed-technical/green-action · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: P (photos are 600 px amateur crops), shown small with a fact caption instead of stretched */
+/* Hallmark · waive 7b · concept.md «Решения»: paper #FFFFFF and white text on #0B6B33 are approved palette values (veon-concept colors) · the yellow field #FDDC3F carries the warmth; pure white keeps 17.57:1 for the navy text */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* colour roles */
+  --color-bg: #FFFFFF;
+  --color-surface: #EEF1F4;
+  --color-signal: #FDDC3F;
+  --color-text: #061A2E;
+  --color-text-muted: #3E4C5B;
+  --color-accent: #0B6B33;
+  --color-accent-hover: #08612E;
+  --color-on-accent: #FFFFFF;
+  --color-inverse-bg: #061A2E;
+  --color-inverse-text: #FFFFFF;
+  --color-inverse-signal: #FDDC3F;
+  --color-focus: #061A2E;
+  --color-focus-inverse: #FDDC3F;
+
+  /* type */
+  --font-display: "Tektur Variable", "Tektur Fallback", system-ui, sans-serif;
+  --font-body: "Geologica Variable", "Geologica Fallback", system-ui, sans-serif;
+  --fs-cat: clamp(5.5rem, 3.6rem + 6vw, 10rem);
+  --fs-h1: clamp(2.5rem, 1.45rem + 4.2vw, 5.25rem);
+  --fs-h2: clamp(2rem, 1.45rem + 2.2vw, 3.5rem);
+  --fs-h3: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  --fs-body: clamp(1.0625rem, 1.03rem + 0.15vw, 1.125rem);
+  --fs-small: 0.9375rem;
+  --lh-display: 1.02;
+  --tracking-head: -0.025em;
+  --lh-body: 1.55;
+
+  /* space: 4/8 rhythm */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2rem;
+  --s-5: 3rem;
+  --s-6: 4.5rem;
+  --s-7: 7rem;
+  --s-8: 10rem;
+  --section-y: clamp(4.5rem, 2.6rem + 6vw, 8.5rem);
+  --space: clamp(1.25rem, 0.5rem + 3vw, 4rem);
+  --container: 1320px;
+  --gutter: 1.5rem;
+
+  /* shape */
+  --radius: 4px;
+  --stop-line: 6px;
+  --rule: 2px;
+  --tap: 44px;
+  --btn-h: 56px;
+  --header-h: 64px;
+  --callbar-h: 0px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 180ms;
+}
+@media (min-width: 1025px) {
+  :root { --header-h: 72px; }
+}
+@media (max-width: 1024px) {
+  :root { --callbar-h: 72px; }
+}
+
+/* Metric-matched fallbacks keep the swap from shifting layout. */
+@font-face {
+  font-family: "Tektur Fallback";
+  src: local("Arial Narrow"), local("Arial");
+  size-adjust: 96%;
+  ascent-override: 92%;
+  descent-override: 24%;
+}
+@font-face {
+  font-family: "Geologica Fallback";
+  src: local("Arial");
+  size-adjust: 104%;
+  ascent-override: 96%;
+  descent-override: 25%;
+}

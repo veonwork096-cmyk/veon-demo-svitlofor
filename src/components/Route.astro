@@ -1,0 +1,71 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { futureNote } from "../data/svitlofor";
+// Facts: W-F005 (50% при записі), W-F007 (64 ак. год, 1 місяць, 3 вечори; комп'ютерні класи для тестів у ТСЦ МВС), W-F003 (власні майданчики).
+const stops = [
+  { name: "Запис", text: "Документи і перша оплата 50%" },
+  { name: "Теорія", text: "64 ак. години за 1 місяць, 3 вечори на тиждень" },
+  { name: "Тест у ТСЦ", text: "Готуємося в комп'ютерних класах" },
+  { name: "Практика", text: "Спершу власний майданчик, потім місто" },
+  { name: "Іспит", text: "Водіння в ТСЦ МВС" },
+];
+---
+<section id="navchannia" class="route section" data-rec="R-003" aria-labelledby="route-title">
+  <div class="container">
+    <div class="route__head">
+      <h2 id="route-title">Як проходить навчання</h2>
+      <FutureLink note={futureNote}>Детальніше про навчання</FutureLink>
+    </div>
+    <div class="route__road" data-draw>
+      <span class="route__line" aria-hidden="true"></span>
+      <ol class="route__stops">
+      {stops.map((s, i) => (
+        <li class="route__stop" style={`--i:${i}`}>
+          <h3>{s.name}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .route { background: var(--color-surface); }
+  .route__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-2) var(--s-4); margin-bottom: var(--s-5); }
+  .route__road { position: relative; padding: 0 0 0 2.5rem; }
+  .route__stops { display: grid; gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+  .route__line {
+    position: absolute; left: 0.625rem; top: 0.5rem; bottom: 0.5rem; width: var(--stop-line);
+    background: var(--color-text); transform-origin: top;
+  }
+  .route__stop { position: relative; display: grid; gap: 0.25rem; }
+  .route__stop::before {
+    content: ""; position: absolute; left: calc(-2.5rem + 0.125rem); top: 0.25rem; width: 1rem; height: 1rem;
+    background: var(--color-signal); border: 3px solid var(--color-text); border-radius: 2px;
+  }
+  .route__stop h3 { font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2.125rem); }
+  .route__stop p { color: var(--color-text-muted); max-width: 18rem; }
+
+  @media (min-width: 1025px) {
+    .route__road { padding: 3rem 0 0; }
+    .route__stops { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gutter); }
+    .route__line { left: 0; right: 0; top: 0.375rem; bottom: auto; width: auto; height: var(--stop-line); transform-origin: left; }
+    .route__stop::before { left: 0; top: -3rem; }
+  }
+
+  /* Effect 3: the road draws itself once when it first comes into view; stops follow. */
+  :global(.js) .route__road:not(.is-drawn) .route__line { transform: scaleY(0); }
+  :global(.js) .route__road:not(.is-drawn) .route__stop { opacity: 0; }
+  .route__line { transition: transform 500ms var(--ease-out); }
+  .route__stop { transition: opacity 300ms var(--ease-out); transition-delay: calc(var(--i) * 90ms + 120ms); }
+  @media (min-width: 1025px) {
+    :global(.js) .route__road:not(.is-drawn) .route__line { transform: scaleX(0); }
+    .route__line { transition-duration: 700ms; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .route__road:not(.is-drawn) .route__line { transform: none; }
+    :global(.js) .route__road:not(.is-drawn) .route__stop { opacity: 1; }
+    .route__line, .route__stop { transition: none; }
+  }
+</style>

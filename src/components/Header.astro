@@ -1,0 +1,108 @@
+---
+import Logo from "./Logo.astro";
+import CallButton from "./CallButton.astro";
+import Icon from "./Icon.astro";
+import { nav, phone } from "../data/svitlofor";
+interface Props { home?: boolean; }
+const { home = true } = Astro.props;
+const pre = home ? "" : "/";
+const logoHref = home ? "#top" : "/";
+---
+<header class="hdr" data-rec="R-005,R-007">
+  <div class="hdr__in container">
+    <Logo href={logoHref} />
+    <nav class="hdr__nav" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map((n) => <li><a href={pre + n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="hdr__act">
+      <a class="hdr__num" href={phone.href}>{phone.display}</a>
+      <CallButton class="hdr__call" />
+      <a class="hdr__round" href={phone.href} aria-label={`Подзвонити: ${phone.display}`}><Icon name="phone" size={22} /></a>
+      <button class="hdr__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>
+        <Icon name="menu" size={22} /><span>Меню</span>
+      </button>
+      <a class="hdr__menu hdr__menu--nojs" href={home ? "#footer-nav" : "/#footer-nav"}><Icon name="menu" size={22} /><span>Меню</span></a>
+    </div>
+  </div>
+
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Меню" hidden>
+    <div class="menu__top container">
+      <Logo href={logoHref} />
+      <button class="hdr__menu" type="button" data-menu-close><Icon name="close" size={22} /><span>Закрити</span></button>
+    </div>
+    <nav class="menu__nav container" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map((n) => <li><a href={pre + n.href} data-menu-link>{n.label}</a></li>)}
+      </ul>
+      <CallButton label={`Подзвонити ${phone.display}`} size="lg" full />
+      <p class="menu__note">Один номер для всіх філій</p>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .hdr { position: sticky; top: 0; z-index: 50; background: var(--color-bg); border-bottom: var(--rule) solid var(--color-surface); }
+  .hdr__in { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: var(--header-h); }
+  .hdr__nav { display: none; }
+  .hdr__nav ul { display: flex; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
+  .hdr__nav a, .menu__nav a { text-decoration: none; }
+  .hdr__nav a {
+    position: relative; display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 0.75rem;
+    font-weight: 600; font-size: 1rem; border-radius: var(--radius);
+  }
+  .hdr__nav a::after {
+    content: ""; position: absolute; left: 0.75rem; right: 0.75rem; bottom: 6px; height: 4px;
+    background: var(--color-signal); transform: scaleX(0); transform-origin: left;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .hdr__nav a:hover::after { transform: scaleX(1); }
+  .hdr__act { display: flex; align-items: center; gap: var(--s-1); }
+  .hdr__num {
+    display: none; align-items: center; min-height: var(--tap); padding: 0 0.5rem;
+    font: 800 1.1875rem/1 var(--font-display); font-stretch: 85%; font-variant-numeric: tabular-nums; text-decoration: none;
+  }
+  .hdr__num:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .hdr__act :global(.hdr__call) { display: none; }
+  .hdr__round {
+    display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+    background: var(--color-accent); color: var(--color-on-accent);
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .hdr__round:hover { background: var(--color-accent-hover); }
+  .hdr__menu {
+    display: inline-flex; align-items: center; gap: 0.5rem; min-height: 48px; padding: 0 0.875rem;
+    font: 600 1rem/1 var(--font-body); color: var(--color-text); text-decoration: none;
+    background: var(--color-bg); border: var(--rule) solid var(--color-text); border-radius: var(--radius); cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .hdr__menu:hover { background: var(--color-surface); }
+  :global(html:not(.js)) .hdr__menu[data-menu-open] { display: none; }
+  :global(html.js) .hdr__menu--nojs { display: none; }
+
+  .menu { position: fixed; inset: 0; z-index: 60; background: var(--color-bg); overflow-y: auto; }
+  .menu[hidden] { display: none; }
+  .menu__top { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-h); border-bottom: var(--rule) solid var(--color-surface); }
+  .menu__nav { padding-block: var(--s-4) var(--s-5); }
+  .menu__nav ul { margin: 0 0 var(--s-4); padding: 0; list-style: none; }
+  .menu__nav li { border-bottom: var(--stop-line) solid var(--color-text); }
+  .menu__nav a { display: flex; align-items: center; min-height: 64px; font: 800 1.875rem/1 var(--font-body); letter-spacing: var(--tracking-head); }
+  .menu__nav a:hover { background: var(--color-signal); }
+  .menu__note { margin: var(--s-2) 0 0; color: var(--color-text-muted); font-size: var(--fs-small); }
+
+  @media (min-width: 1025px) {
+    .hdr__nav { display: block; }
+    .hdr__num { display: inline-flex; }
+    .hdr__act :global(.hdr__call) { display: inline-flex; }
+    .hdr__round, .hdr__menu { display: none !important; }
+  }
+  @media (max-width: 359px) {
+    .hdr__menu span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .hdr__menu { padding: 0 0.75rem; }
+    .hdr__in { gap: var(--s-1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hdr__nav a::after, .hdr__round, .hdr__menu { transition: none; }
+  }
+</style>

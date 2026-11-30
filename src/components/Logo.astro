@@ -1,0 +1,27 @@
+---
+// Типографська підпис замість логотипа.
+// TODO: замінити на оригінальний файл логотипа клієнта (хостинг клієнта блокує автоматичне завантаження; не перемальовувати).
+interface Props { size?: "md" | "sm"; href?: string; }
+const { size = "md", href = "#top" } = Astro.props;
+---
+<a class:list={["logo", `logo--${size}`]} href={href} aria-label={href === "#top" ? "Автошкола «Світлофор» — на початок сторінки" : "Автошкола «Світлофор» — на головну"}>
+  <span class="logo__mark" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="logo__words" aria-hidden="true">
+    <span class="logo__name">Світлофор</span>
+    <span class="logo__kind">автошкола</span>
+  </span>
+</a>
+
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 0.625rem; min-height: var(--tap); text-decoration: none; color: var(--color-text); }
+  .logo__mark { display: grid; gap: 4px; padding: 4px; border: var(--rule) solid var(--color-text); border-radius: 6px; }
+  .logo__mark i { display: block; width: 8px; height: 8px; border-radius: 50%; }
+  .logo__mark i:nth-child(1) { background: var(--color-text); }
+  .logo__mark i:nth-child(2) { background: var(--color-signal); box-shadow: inset 0 0 0 1px var(--color-text); }
+  .logo__mark i:nth-child(3) { background: var(--color-accent); }
+  .logo__words { display: grid; line-height: 1; }
+  .logo__name { font-family: var(--font-display); font-weight: 800; font-stretch: 85%; font-size: 1.5rem; letter-spacing: 0; }
+  .logo__kind { font-size: 0.8125rem; color: var(--color-text-muted); margin-top: 0.2rem; }
+  .logo--sm .logo__name { font-size: 1.25rem; }
+  .logo--sm .logo__mark i { width: 7px; height: 7px; }
+</style>

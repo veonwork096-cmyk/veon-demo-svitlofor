@@ -1,0 +1,146 @@
+---
+import CallButton from "./CallButton.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { courses, futureNote } from "../data/svitlofor";
+---
+<section id="kursy" class="kursy section" data-rec="R-003,R-011" aria-labelledby="kursy-title">
+  <div class="container">
+    <div class="kursy__head">
+      <h2 id="kursy-title">Скільки коштує і скільки триває</h2>
+      <p class="kursy__note">Ціни за даними сайту — уточнюйте за телефоном</p>
+      <p class="kursy__pay"><b>Оплата частинами:</b> 50% при записі, решта — до кінця навчання</p>
+    </div>
+
+    <div class="picker" data-picker hidden>
+      <p class="picker__q" id="picker-q">Що у вас уже є?</p>
+      <div class="picker__opts" role="group" aria-labelledby="picker-q">
+        <button type="button" aria-pressed="false" data-pick="none">Немає прав</button>
+        <button type="button" aria-pressed="false" data-pick="hasB">Маю права B</button>
+        <button type="button" aria-pressed="false" data-pick="add">Хочу додати категорію</button>
+        <button type="button" class="picker__reset" data-pick-reset hidden>Показати всі</button>
+      </div>
+      <p class="visually-hidden" aria-live="polite" data-picker-status></p>
+    </div>
+
+    <ul class="courses" data-courses>
+      {courses.map((c) => (
+        <li class="course" id={c.id} data-fits={c.fits.join(" ")}>
+          <article class="course__in" aria-labelledby={`${c.id}-t`}>
+            <p class="course__mark" aria-hidden="true">
+              {c.markPrefix ? <><span class="course__pre">{c.markPrefix}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16m-6-6 6 6-6 6" /></svg></span>{c.mark}</> : c.mark}
+            </p>
+            <div class="course__about">
+              <h3 id={`${c.id}-t`}>{c.title}</h3>
+              <p class="course__who">{c.who}</p>
+              <ul class="course__terms">
+                {c.terms.map((t) => <li><span>{t.label}</span> <b class="num">{t.value}</b></li>)}
+              </ul>
+            </div>
+            <div class="course__money">
+              <ul class="course__prices">
+                {c.prices.map((p) => <li><span>{p.label}</span><b class="num">{p.value}</b></li>)}
+              </ul>
+              <p class="course__part">Оплата частинами: 50% при записі</p>
+              <details class="course__extra">
+                <summary>Додаткові заняття <Icon name="chevron" size={18} /></summary>
+                <ul>
+                  {c.extra.map((p) => <li><span>{p.label}</span> <b class="num">{p.value}</b></li>)}
+                </ul>
+              </details>
+            </div>
+            <div class="course__act" data-rec="R-011">
+              <CallButton label="Записатися — подзвонити" size="lg" class="course__call" />
+              <FutureLink note={futureNote}>Детальніше</FutureLink>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+
+    <p class="kursy__all"><FutureLink note={futureNote}>Усі ціни</FutureLink></p>
+  </div>
+</section>
+
+<style>
+  .kursy__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-4); }
+  .kursy__head h2 { max-width: 14ch; text-wrap: balance; }
+  .kursy__note { color: var(--color-text-muted); }
+  .kursy__pay { justify-self: start; padding: 0.5rem 0.875rem; background: var(--color-signal); border-radius: var(--radius); }
+
+  .picker { display: grid; gap: var(--s-2); margin-bottom: var(--s-4); }
+  .picker[hidden] { display: none; }
+  .picker__q { font-weight: 800; font-size: 1.375rem; letter-spacing: var(--tracking-head); }
+  .picker__opts { display: flex; flex-wrap: wrap; gap: var(--s-1); }
+  .picker button {
+    min-height: 48px; padding: 0 1.125rem; border: var(--rule) solid var(--color-text); border-radius: var(--radius);
+    background: transparent; color: var(--color-text); font: 600 1rem/1.2 var(--font-body); cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .picker button:hover { box-shadow: inset 0 0 0 1px var(--color-text); }
+  .picker button[aria-pressed="true"] { background: var(--color-signal); font-weight: 600; }
+  .picker .picker__reset { border-style: dashed; }
+  .picker .picker__reset[hidden] { display: none; }
+
+  .courses { margin: 0; padding: 0; list-style: none; border-bottom: var(--stop-line) solid var(--color-text); }
+  .course { border-top: var(--stop-line) solid var(--color-text); transition: background-color 320ms var(--ease-out); }
+  .course.is-match { background: var(--color-signal); }
+  .course.is-dim .course__mark { color: var(--color-text-muted); }
+  .course__in {
+    display: grid; gap: var(--s-3); padding-block: var(--s-4);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .course__mark {
+    display: flex; align-items: center; margin: 0;
+    font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: 5.75rem; line-height: 0.8;
+  }
+  .course__pre { display: inline-flex; align-items: center; font-size: 0.55em; }
+  .course__pre svg { width: 0.6em; height: 0.6em; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: square; margin-inline: 0.05em; }
+  .course__about h3 { font-size: var(--fs-h3); }
+  .course__who { margin-top: 0.25rem; color: var(--color-text-muted); }
+  .course__terms, .course__prices, .course__extra ul { margin: 0; padding: 0; list-style: none; }
+  .course__terms { display: flex; flex-wrap: wrap; gap: 0.25rem var(--s-3); margin-top: var(--s-2); }
+  .course__terms span { color: var(--color-text-muted); }
+  .course__terms b { font-weight: 600; }
+  .course__prices { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); }
+  .course__prices li { display: grid; gap: 0.125rem; }
+  .course__prices span { font-size: var(--fs-small); color: var(--color-text-muted); }
+  .course__prices b { font-family: var(--font-display); font-weight: 800; font-stretch: 80%; font-size: clamp(1.875rem, 1.5rem + 1.1vw, 2.5rem); line-height: 1; white-space: nowrap; }
+  .course__part { margin-top: var(--s-2); font-size: var(--fs-small); font-weight: 600; }
+  .course__extra { margin-top: var(--s-1); }
+  .course__extra summary {
+    display: inline-flex; align-items: center; gap: 0.375rem; min-height: var(--tap); cursor: pointer; list-style: none;
+    font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px;
+  }
+  .course__extra summary::-webkit-details-marker { display: none; }
+  .course__extra summary :global(svg) { transition: transform var(--dur-fast) var(--ease-out); }
+  .course__extra[open] summary :global(svg) { transform: rotate(180deg); }
+  .course__extra ul { display: grid; gap: 0.25rem; padding-bottom: var(--s-1); }
+  .course__extra li { display: flex; justify-content: space-between; gap: var(--s-2); max-width: 22rem; }
+  .course__extra li span { color: var(--color-text-muted); }
+  .course__act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-3); }
+  .kursy__all { margin-top: var(--s-3); }
+
+  @media (max-width: 767px) {
+    .course__in { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s-2); }
+    .course__mark { align-items: flex-start; min-width: 4.25rem; }
+    .course__money, .course__act { grid-column: 1 / -1; }
+    .course__act :global(.course__call) { width: 100%; }
+  }
+  @media (min-width: 768px) {
+    .course__in { grid-template-columns: 11rem minmax(0, 1fr); column-gap: var(--s-4); }
+    .course__mark { grid-row: 1 / span 3; align-items: flex-start; font-size: 8rem; }
+    .course__about, .course__money, .course__act { grid-column: 2; }
+  }
+  @media (min-width: 1200px) {
+    .course__in { grid-template-columns: 13rem minmax(0, 1.1fr) minmax(0, 1.2fr) auto; align-items: start; padding-block: var(--s-5); }
+    .course__mark { grid-row: auto; font-size: var(--fs-cat); }
+    .course__about { grid-column: 2; }
+    .course__money { grid-column: 3; }
+    .course__act { grid-column: 4; flex-direction: column; align-items: stretch; width: 15.5rem; }
+    .course__act :global(.future-link) { justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .course, .picker button, .course__extra summary :global(svg) { transition: none; }
+  }
+</style>

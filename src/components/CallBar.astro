@@ -1,0 +1,33 @@
+---
+// Mobile call bar (R-005): appears after the first screen, hides over #kontakty. Visible by default; home.ts arms the hide-until-scrolled state.
+import CallButton from "./CallButton.astro";
+---
+<div class="bar" data-callbar data-rec="R-005">
+  <CallButton class="bar__call" />
+  <a class="bar__link" href="#kursy">Курси і ціни</a>
+</div>
+
+<style>
+  .bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--s-1);
+    height: var(--callbar-h); padding: 0.5rem var(--space) calc(0.5rem + env(safe-area-inset-bottom));
+    background: var(--color-bg); border-top: var(--rule) solid var(--color-text);
+  }
+  .bar :global(.bar__call) { min-height: 52px; }
+  .bar__link {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 52px;
+    border: var(--rule) solid var(--color-text); border-radius: var(--radius);
+    font-weight: 600; text-decoration: none; color: var(--color-text);
+  }
+  .bar__link:hover { background: var(--color-surface); }
+  @media (min-width: 1025px) { .bar { display: none; } }
+
+  /* Effect 5: slides in after the first screen, slides away over #kontakty. */
+  .bar.is-armed:not(.is-shown) { transform: translateY(110%); visibility: hidden; }
+  .bar.is-ready { transition: transform 240ms var(--ease-out), visibility 0s linear 240ms; }
+  .bar.is-ready.is-shown { transition: transform 240ms var(--ease-out), visibility 0s; }
+  @media (prefers-reduced-motion: reduce) {
+    .bar.is-ready, .bar.is-ready.is-shown { transition: none; }
+  }
+</style>

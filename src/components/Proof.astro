@@ -1,0 +1,68 @@
+---
+import { Picture } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import { futureNote } from "../data/svitlofor";
+import citroen from "../assets/client/maidanchyk-citroen.jpg";
+import chevrolet from "../assets/client/maidanchyk-chevrolet.jpg";
+// Facts: W-F002 (30 одиниць техніки), W-F003 (2 власні майданчики), W-F004 (інструктори понад 5 років), W-F007 (комп'ютерні класи).
+// Photos: the client's own, 600×314 crops; shown at their size or smaller, never stretched.
+const facts = [
+  { big: "30", text: "одиниць навчальної техніки" },
+  { big: "2", text: "власні навчальні майданчики" },
+  { big: "5+", text: "років досвіду навчання водінню в кожного інструктора" },
+];
+---
+<section id="baza" class="proof section" data-rec="R-014" aria-labelledby="proof-title">
+  <div class="container">
+    <div class="proof__top">
+      <div class="proof__intro">
+        <h2 id="proof-title">На чому і де ви вчитеся</h2>
+        <p class="section__lead">Комп'ютерні класи для підготовки до тестів у ТСЦ МВС, власні майданчики для перших вправ і місто для практики.</p>
+        <ul class="proof__more">
+          <li><FutureLink note={futureNote}>Інструктори</FutureLink></li>
+          <li><FutureLink note={futureNote}>Автопарк</FutureLink></li>
+          <li><FutureLink note={futureNote}>Майданчики</FutureLink></li>
+        </ul>
+      </div>
+      <ul class="proof__facts">
+        {facts.map((f) => <li><b class="num">{f.big}</b><span>{f.text}</span></li>)}
+      </ul>
+    </div>
+    <div class="proof__photos">
+      <figure>
+        <Picture src={citroen} formats={["avif", "webp"]} widths={[320, 600]} sizes="(min-width: 1260px) 600px, (min-width: 768px) 48vw, 100vw" alt="Навчальний Citroën автошколи між конусами на власному майданчику" loading="lazy" decoding="async" />
+        <figcaption>Один із двох власних майданчиків для базових навичок</figcaption>
+      </figure>
+      <figure>
+        <Picture src={chevrolet} formats={["avif", "webp"]} widths={[320, 600]} sizes="(min-width: 1260px) 600px, (min-width: 768px) 48vw, 100vw" alt="Навчальний Chevrolet автошколи на майданчику з конусами" loading="lazy" decoding="async" />
+        <figcaption>Навчальні авто з парку в 30 одиниць техніки</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .proof__top { display: grid; gap: var(--s-4); margin-bottom: var(--s-5); }
+  .proof__intro { display: grid; gap: var(--s-3); align-content: start; }
+  .proof__intro h2 { max-width: 12ch; text-wrap: balance; }
+  .proof__intro .section__lead { max-width: 28rem; }
+  .proof__facts { display: grid; margin: 0; padding: 0; list-style: none; border-bottom: var(--stop-line) solid var(--color-text); }
+  .proof__facts li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: center; gap: var(--s-2); padding-block: var(--s-2); border-top: var(--stop-line) solid var(--color-text); }
+  .proof__facts b { font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: 3.5rem; line-height: 0.9; }
+  .proof__photos { display: grid; gap: var(--s-4); }
+  .proof__photos figure { margin: 0; max-width: 600px; }
+  .proof__photos :global(img) { width: 100%; height: auto; aspect-ratio: 600 / 314; object-fit: cover; border-radius: var(--radius); }
+  .proof__photos figcaption { margin-top: var(--s-1); font-size: var(--fs-small); color: var(--color-text-muted); }
+  .proof__more { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); margin: 0; padding: 0; list-style: none; }
+
+  @media (min-width: 768px) {
+    .proof__photos { grid-template-columns: repeat(2, minmax(0, 600px)); justify-content: space-between; gap: var(--gutter); }
+  }
+  @media (min-width: 1025px) {
+    .proof__top { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .proof__intro { grid-column: 1 / span 5; }
+    .proof__facts { grid-column: 6 / -1; }
+    .proof__facts li { grid-template-columns: 8rem minmax(0, 1fr); }
+    .proof__facts b { font-size: 5rem; }
+  }
+</style>

@@ -1,0 +1,65 @@
+---
+import CallButton from "./CallButton.astro";
+import Icon from "./Icon.astro";
+import { phone, email, socials } from "../data/svitlofor";
+---
+<section id="kontakty" class="contact section" data-rec="R-006" aria-labelledby="contact-title">
+  <div class="container">
+    <h2 id="contact-title">Записатися</h2>
+    <p class="contact__lead">Що підготувати до дзвінка: категорія, філія, зручні дні.</p>
+    <a class="contact__num num" href={phone.href} aria-label={`Подзвонити: ${phone.display}`}>{phone.display}</a>
+    <div class="contact__act">
+      <CallButton size="lg" class="contact__call" />
+      <button class="contact__copy" type="button" data-copy="+380730739009" hidden>
+        <Icon name="copy" size={20} /><span>Скопіювати номер</span>
+      </button>
+      <p class="contact__status" role="status" data-copy-status></p>
+    </div>
+    <ul class="contact__alt">
+      <li><span>E-mail</span><a href={`mailto:${email}`}>{email}</a></li>
+      <li><span>Facebook</span><a href={socials.facebook} target="_blank" rel="noopener noreferrer">svitlofor.lviv<span class="visually-hidden"> (нова вкладка)</span></a></li>
+      <li><span>Instagram</span><a href={socials.instagram} target="_blank" rel="noopener noreferrer">@svitlofor_lviv<span class="visually-hidden"> (нова вкладка)</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contact { background: var(--color-signal); }
+  .contact h2 { font-size: var(--fs-h2); }
+  .contact__lead { margin-top: var(--s-2); max-width: 32rem; }
+  .contact__num {
+    display: block; margin-block: var(--s-4) var(--s-3);
+    font-family: var(--font-display); font-weight: 800; font-stretch: 75%; line-height: 0.85;
+    font-size: min(15.5vw, 13.5rem); white-space: nowrap; text-decoration: none; color: var(--color-text);
+  }
+  .contact__num:hover { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.08em; }
+  .contact__act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
+  .contact__copy {
+    display: inline-flex; align-items: center; gap: 0.5rem; min-height: 52px; padding: 0 1.25rem;
+    border: var(--rule) solid var(--color-text); border-radius: var(--radius); background: transparent; color: var(--color-text);
+    font: 600 1rem/1 var(--font-body); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .contact__copy:hover { background: var(--color-bg); }
+  .contact__copy[hidden] { display: none; }
+  .contact__status { font-weight: 600; min-height: 1.5em; }
+  .contact__status:empty { display: none; }
+  .contact__alt { display: grid; margin: var(--s-5) 0 0; padding: 0; list-style: none; border-top: var(--stop-line) solid var(--color-text); }
+  .contact__alt li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-3); padding-block: var(--s-1); border-bottom: var(--rule) solid var(--color-text); }
+  .contact__alt li > span { min-width: 6rem; color: var(--color-text-muted); }
+  .contact__alt a {
+    display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 600; font-size: 1.125rem; overflow-wrap: anywhere;
+    text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px;
+  }
+  .contact__alt a:hover { text-underline-offset: 8px; }
+
+  @media (max-width: 767px) {
+    .contact__act :global(.contact__call) { width: 100%; }
+  }
+  @media (min-width: 1025px) {
+    .contact__alt { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .contact__alt li { display: grid; gap: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .contact__copy { transition: none; }
+  }
+</style>

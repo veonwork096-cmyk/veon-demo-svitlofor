@@ -1,0 +1,36 @@
+---
+// Головна дія сторінки: зелена кнопка «Подзвонити». Зелений колір — тільки тут.
+import { phone } from "../data/svitlofor";
+interface Props { label?: string; full?: boolean; size?: "md" | "lg"; class?: string; rec?: string; }
+const { label = "Подзвонити", full = false, size = "md", class: cls, rec } = Astro.props;
+---
+<a class:list={["call", `call--${size}`, { "call--full": full }, cls]} href={phone.href} data-rec={rec}>
+  <span class="call__lamp" aria-hidden="true"></span>
+  <span class="call__text">{label}</span>
+</a>
+
+<style>
+  .call {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem;
+    min-height: var(--btn-h); padding: 0 1.5rem;
+    background: var(--color-accent); color: var(--color-on-accent);
+    font: 600 1.0625rem/1.2 var(--font-body); text-decoration: none;
+    border-radius: var(--radius);
+    transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+  .call--md { min-height: 48px; padding: 0 1.125rem; font-size: 1rem; }
+  .call--lg { min-height: var(--btn-h); }
+  .call--full { width: 100%; }
+  .call__lamp { width: 10px; height: 10px; border-radius: 50%; background: var(--color-on-accent); opacity: 0.6; transition: opacity var(--dur-fast) var(--ease-out); flex: none; }
+  .call:active { transform: scale(0.98); }
+  .call:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; transition: none; }
+  @media (hover: hover) {
+    .call:hover { background: var(--color-accent-hover); transform: translateY(-1px); }
+    .call:hover .call__lamp { opacity: 1; }
+    .call:hover:active { transform: translateY(-1px) scale(0.98); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .call, .call__lamp { transition: none; }
+    .call:active, .call:hover, .call:hover:active { transform: none; }
+  }
+</style>

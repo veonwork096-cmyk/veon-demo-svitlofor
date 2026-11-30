@@ -1,0 +1,62 @@
+---
+// Footer shape: logo with one line of contacts, then the four branches as a row, then page links inline.
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { branches, nav, phone, email, socials, futureNote } from "../data/svitlofor";
+const future = ["Курси і ціни", "Навчання", "Філії", "Інструктори", "Автопарк", "Майданчики", "Документи", "Контакти", "Політика конфіденційності"];
+---
+<footer class="ftr" data-rec="R-007">
+  <div class="container">
+    <div class="ftr__top">
+      <Logo size="sm" />
+      <ul class="ftr__contacts" aria-label="Зв'язок">
+        <li><a href={phone.href} class="num">{phone.display}</a></li>
+        <li><a href={`mailto:${email}`}>{email}</a></li>
+        <li><a href={socials.facebook} target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a href={socials.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      </ul>
+    </div>
+
+    <ul class="ftr__places" aria-label="Філії">
+      {branches.map((b) => (
+        <li><a href={b.map} target="_blank" rel="noopener noreferrer"><b>{b.district}</b><span>{b.street}</span></a></li>
+      ))}
+    </ul>
+
+    <nav id="footer-nav" class="ftr__line" aria-label="Розділи сторінки (підвал)">
+      <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    </nav>
+    <div class="ftr__line ftr__future">
+      <p>Сторінки повної версії:</p>
+      <ul>{future.map((f) => <li><FutureLink note={futureNote}>{f}</FutureLink></li>)}</ul>
+    </div>
+
+    <p class="ftr__base">Автошкола «Світлофор», Львів і Винники. Один номер для всіх філій.</p>
+  </div>
+</footer>
+
+<style>
+  .ftr { background: var(--color-surface); padding-block: var(--s-6) var(--s-3); font-size: var(--fs-small); }
+  .ftr ul { margin: 0; padding: 0; list-style: none; }
+  .ftr a { text-decoration: none; }
+  .ftr a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .ftr__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-4); }
+  .ftr__contacts { display: flex; flex-wrap: wrap; gap: 0 var(--s-3); }
+  .ftr__contacts a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 600; font-size: 1rem; overflow-wrap: anywhere; }
+  .ftr .ftr__places { display: grid; gap: 0 var(--gutter); margin-top: var(--s-4); border-top: var(--stop-line) solid var(--color-text); }
+  .ftr__places a { display: grid; gap: 0.125rem; min-height: var(--tap); padding-block: var(--s-2); }
+  .ftr__places b { font-size: 1.125rem; font-weight: 800; letter-spacing: var(--tracking-head); }
+  .ftr__places span { color: var(--color-text-muted); }
+  .ftr__line { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-2); margin-top: var(--s-2); padding-top: var(--s-1); border-top: var(--rule) solid var(--color-text); }
+  .ftr__line ul { display: flex; flex-wrap: wrap; gap: 0 var(--s-3); }
+  .ftr__line a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 600; }
+  .ftr__future p { color: var(--color-text-muted); }
+  .ftr__base { margin-top: var(--s-4); color: var(--color-text-muted); }
+
+  @media (min-width: 600px) {
+    .ftr__places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1025px) {
+    .ftr__places { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>
